@@ -12,7 +12,7 @@ int	main(int ac, char **av)
 	if(ac != 3)
 		error_exit("Wrong input, the program needs 2 arguments.\n" USAGE);
 	parse_input(&data, av);
-	
+
 	total = data.threads_nbr * data.numbers_per_thread;
 	data.negatives.size = 0;
 	data.positives.size = 0;
@@ -32,5 +32,7 @@ int	main(int ac, char **av)
 	print_list(&data.negatives);
 	printf("Positive numbers:\n");
 	print_list(&data.positives);
+	free(data.negatives.numbers);
+	free(data.positives.numbers);
 	return 0;
 }
