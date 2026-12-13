@@ -8,8 +8,10 @@ OBJ_DIR = obj
 
 SRCS = $(SRC_DIR)/main.c \
 		$(SRC_DIR)/parsing.c \
+		$(SRC_DIR)/list.c \
 		$(SRC_DIR)/data.c
 HEADERS = $(INC_DIR)/data.h \
+		$(INC_DIR)/list.h \
 		$(INC_DIR)/parsing.h
 OBJS = $(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
 
