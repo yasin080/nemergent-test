@@ -35,6 +35,7 @@ void	start_threads(t_data *data)
 	{
 		data->threads[i].data = data;
 		pthread_create(&data->threads[i].thread_id, NULL, routine, &data->threads[i]);
-		pthread_join(data->threads[i].thread_id, NULL);
 	}
+	for(int i = 0; i < data->threads_nbr; i++)
+		pthread_join(data->threads[i].thread_id, NULL);
 }
