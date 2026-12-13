@@ -3,8 +3,10 @@
 
 void	list_add(t_num_list *list, int nbr)
 {
+	pthread_mutex_lock(&list->mutex);
 	list->numbers[list->size] = nbr;
 	list->size++;
+	pthread_mutex_unlock(&list->mutex);
 }
 
 void	print_list(t_num_list *list)

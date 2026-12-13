@@ -18,6 +18,8 @@ int	main(int ac, char **av)
 	data.positives.size = 0;
 	data.negatives.numbers = malloc(sizeof(int) * total);
 	data.positives.numbers = malloc(sizeof(int) * total);
+	pthread_mutex_init(&data.negatives.mutex, NULL);
+	pthread_mutex_init(&data.positives.mutex, NULL);
 
 	srand(time(NULL));
 	start_threads(&data);
@@ -25,6 +27,8 @@ int	main(int ac, char **av)
 	print_list(&data.negatives);
 	printf("Positive numbers:\n");
 	print_list(&data.positives);
+	pthread_mutex_destroy(&data.negatives.mutex);
+	pthread_mutex_destroy(&data.positives.mutex);
 	free(data.negatives.numbers);
 	free(data.positives.numbers);
 	free(data.threads);
