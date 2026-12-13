@@ -23,8 +23,9 @@ int	main(int ac, char **av)
 	for(long i = 0; i < total; i++)
 	{
 		nbr = rand();
+		//rand() never gives negatives, so half of them are made negative -1 is needed to reach INT_MIN
 		if(rand() % 2 == 0)
-			nbr = -nbr;
+			nbr = -nbr - 1;
 		if(nbr < 0)
 			list_add(&data.negatives, nbr);
 		else
