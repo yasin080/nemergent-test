@@ -23,6 +23,8 @@ int	main(int ac, char **av)
 
 	srand(time(NULL));
 	start_threads(&data);
+	sort_list(&data.negatives);
+	sort_list(&data.positives);
 	printf("Negative numbers:\n");
 	print_list(&data.negatives);
 	printf("Positive numbers:\n");

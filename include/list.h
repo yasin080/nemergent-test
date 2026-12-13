@@ -11,4 +11,5 @@ typedef struct s_num_list
 }				t_num_list;
 
 void	list_add(t_num_list *list, int nbr);
+void	sort_list(t_num_list *list);
 void	print_list(t_num_list *list);
