@@ -1,11 +1,16 @@
 NAME = number_lists
 CC = cc
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror -I $(INC_DIR)
 
 SRC_DIR = src
+INC_DIR = include
 OBJ_DIR = obj
 
-SRCS = $(SRC_DIR)/main.c
+SRCS = $(SRC_DIR)/main.c \
+		$(SRC_DIR)/parsing.c \
+		$(SRC_DIR)/data.c
+HEADERS = $(INC_DIR)/data.h \
+		$(INC_DIR)/parsing.h
 OBJS = $(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
 
 all: $(NAME)
@@ -13,7 +18,8 @@ all: $(NAME)
 $(NAME): $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
-$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
+# objects are rebuilt if any header changes
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c $(HEADERS)
 	@mkdir -p $(OBJ_DIR)
 	$(CC) $(CFLAGS) -c $< -o $@
 
