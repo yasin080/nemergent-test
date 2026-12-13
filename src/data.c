@@ -4,6 +4,6 @@
 
 void	error_exit(const char *error)
 {
-	printf("Error: %s\n", error);
+	fprintf(stderr, "Error: %s\n", error);
 	exit(EXIT_FAILURE);
 }
