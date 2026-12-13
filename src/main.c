@@ -14,12 +14,26 @@ int	main(int ac, char **av)
 	parse_input(&data, av);
 
 	total = data.threads_nbr * data.numbers_per_thread;
+	data.threads = NULL;
 	data.negatives.size = 0;
 	data.positives.size = 0;
 	data.negatives.numbers = malloc(sizeof(int) * total);
 	data.positives.numbers = malloc(sizeof(int) * total);
-	pthread_mutex_init(&data.negatives.mutex, NULL);
-	pthread_mutex_init(&data.positives.mutex, NULL);
+
+	if(!data.negatives.numbers || !data.positives.numbers)
+	{
+		free(data.negatives.numbers);
+		free(data.positives.numbers);
+		error_exit("Malloc failed for the lists");
+	}
+
+	if(pthread_mutex_init(&data.negatives.mutex, NULL) != 0
+		||	pthread_mutex_init(&data.positives.mutex, NULL) != 0)
+	{
+		free(data.negatives.numbers);
+		free(data.positives.numbers);
+		error_exit("Mutex init failed");
+	}
 
 	srand(time(NULL));
 	start_threads(&data);
@@ -29,10 +43,6 @@ int	main(int ac, char **av)
 	print_list(&data.negatives);
 	printf("Positive numbers:\n");
 	print_list(&data.positives);
-	pthread_mutex_destroy(&data.negatives.mutex);
-	pthread_mutex_destroy(&data.positives.mutex);
-	free(data.negatives.numbers);
-	free(data.positives.numbers);
-	free(data.threads);
+	clean(&data);
 	return 0;
 }

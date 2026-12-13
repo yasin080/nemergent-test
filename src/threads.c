@@ -20,6 +20,12 @@ static void	*routine(void *arg)
 	for(long i = 0; i < thread->data->numbers_per_thread; i++)
 	{
 		nbr = random_number();
+		//0 is not positive or negative, I change the number of this round.
+		if(nbr == 0)
+		{
+			i--;
+			continue;
+		}
 		if(nbr < 0)
 			list_add(&thread->data->negatives, nbr);
 		else
@@ -30,12 +36,26 @@ static void	*routine(void *arg)
 
 void	start_threads(t_data *data)
 {
+	int	created;
+
 	data->threads = malloc(sizeof(t_thread) * data->threads_nbr);
-	for(int i = 0; i < data->threads_nbr; i++)
+	if(!data->threads)
 	{
-		data->threads[i].data = data;
-		pthread_create(&data->threads[i].thread_id, NULL, routine, &data->threads[i]);
+		clean(data);
+		error_exit("Malloc failed for threads");
 	}
-	for(int i = 0; i < data->threads_nbr; i++)
+	for(created = 0; created < data->threads_nbr; created++)
+	{
+		data->threads[created].data = data;
+		if(pthread_create(&data->threads[created].thread_id, NULL, routine,
+				&data->threads[created]) != 0)
+			break;
+	}
+	for(int i = 0; i < created; i++)
 		pthread_join(data->threads[i].thread_id, NULL);
+	if (created != data->threads_nbr)
+	{
+		clean(data);
+		error_exit("Could not create all the threads");
+	}
 }

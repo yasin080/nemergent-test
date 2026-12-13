@@ -22,4 +22,5 @@ typedef struct	s_data
 	t_thread	*threads;
 }				t_data;
 
+void	clean(t_data *data);
 void	error_exit(const char *error);

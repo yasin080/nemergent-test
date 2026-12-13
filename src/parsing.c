@@ -22,4 +22,6 @@ void	parse_input(t_data *data, char **av)
 {
 	data->threads_nbr = parse_number(av[1]);
 	data->numbers_per_thread = parse_number(av[2]);
+	if(data->threads_nbr * data->numbers_per_thread > INT_MAX)
+		error_exit("Too many numbers, threads * numbers_per_thread can't be bigger than INT_MAX.\n" USAGE);
 }
