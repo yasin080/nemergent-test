@@ -23,6 +23,8 @@ int	main(int ac, char **av)
 	for(long i = 0; i < total; i++)
 	{
 		nbr = rand();
+		if(rand() % 2 == 0)
+			nbr = -nbr;
 		if(nbr < 0)
 			list_add(&data.negatives, nbr);
 		else
